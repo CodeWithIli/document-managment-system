@@ -1,0 +1,14 @@
+services:
+  dms:
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+    image: document-management-system
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    # command: bash -c "npm install --legacy-peer-deps && npm start"
+    ports:
+      - 3001:3001
